@@ -1,0 +1,132 @@
+{
+  "id": "M09B",
+  "title": "Два крыла станции",
+  "chapter": 2,
+  "kind": "mission",
+  "requires": "M09A",
+  "brief": "В одном крыле станции лежат два кристалла. Доставь их к генератору в противоположном крыле и получи две батареи.",
+  "card": {
+    "title": "Цикл с числом повторов",
+    "text": "Найди участок, где несколько действий повторяются в одном порядке. Помести всю группу внутрь цикла.",
+    "question": "Какие клетки пройдёт робот за одну итерацию?"
+  },
+  "hints": [
+    "Начни со сбора в крыле перед роботом.",
+    "Генератор на другом конце коридора.",
+    "На каждый кристалл нужна одна операция генератора."
+  ],
+  "allowed": [
+    "go",
+    "left",
+    "right",
+    "take",
+    "wait",
+    "repeat",
+    "use"
+  ],
+  "blockLimit": 9,
+  "scenarios": [
+    {
+      "grid": [
+        "#######",
+        "#.....#",
+        "#######"
+      ],
+      "start": [
+        3,
+        1
+      ],
+      "facing": "E",
+      "objects": [
+        {
+          "type": "sample",
+          "at": [
+            4,
+            1
+          ],
+          "resource": "crystal"
+        },
+        {
+          "type": "sample",
+          "at": [
+            5,
+            1
+          ],
+          "resource": "crystal"
+        },
+        {
+          "type": "device",
+          "at": [
+            1,
+            1
+          ],
+          "model": "generator"
+        }
+      ],
+      "goal": {
+        "exit": [
+          1,
+          1
+        ],
+        "inventory": {
+          "battery": 2
+        },
+        "counters": {},
+        "forbidden": []
+      }
+    },
+    {
+      "grid": [
+        "###",
+        "#.#",
+        "#.#",
+        "#.#",
+        "#.#",
+        "#.#",
+        "###"
+      ],
+      "start": [
+        1,
+        3
+      ],
+      "facing": "S",
+      "objects": [
+        {
+          "type": "sample",
+          "at": [
+            1,
+            4
+          ],
+          "resource": "crystal"
+        },
+        {
+          "type": "sample",
+          "at": [
+            1,
+            5
+          ],
+          "resource": "crystal"
+        },
+        {
+          "type": "device",
+          "at": [
+            1,
+            1
+          ],
+          "model": "generator"
+        }
+      ],
+      "goal": {
+        "exit": [
+          1,
+          1
+        ],
+        "inventory": {
+          "battery": 2
+        },
+        "counters": {},
+        "forbidden": []
+      }
+    }
+  ]
+}

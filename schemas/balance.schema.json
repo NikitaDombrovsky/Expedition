@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "maxEvents": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 50000
+    },
+    "maxTicks": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10000
+    },
+    "maxEvaluations": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100000
+    },
+    "maxRepeat": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 32
+    },
+    "maxHealth": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5
+    },
+    "stars": {
+      "enum": [
+        3
+      ]
+    }
+  },
+  "required": [
+    "maxEvents",
+    "maxTicks",
+    "maxEvaluations",
+    "maxRepeat",
+    "maxHealth",
+    "stars"
+  ],
+  "additionalProperties": false
+}

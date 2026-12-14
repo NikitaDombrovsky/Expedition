@@ -1,0 +1,241 @@
+{
+  "id": "C10",
+  "title": "Логистический центр",
+  "chapter": 5,
+  "kind": "contract",
+  "requires": "M26",
+  "brief": "Отправь груз и открой ворота логистического центра.",
+  "card": {
+    "title": "Обработка события",
+    "text": "Обработчик ждёт сигнал. Собери ресурсы до передачи, чтобы устройству хватило сырья.",
+    "question": "Какие команды выполнятся сразу после сигнала?"
+  },
+  "hints": [
+    "Поставь обработчик отдельно. Передай сигнал только после подготовки запаса.",
+    "Обработчик ждёт сигнал. Собери ресурсы до передачи, чтобы устройству хватило сырья.",
+    "Проверь финальную клетку [4, 2]. Сверь запас: Отправленная деталь × 3, Пропуск × 1."
+  ],
+  "allowed": [
+    "go",
+    "left",
+    "right",
+    "take",
+    "signal",
+    "wait",
+    "repeat",
+    "use",
+    "branch",
+    "set",
+    "add",
+    "times",
+    "on"
+  ],
+  "blockLimit": 22,
+  "scenarios": [
+    {
+      "grid": [
+        "######",
+        "#....#",
+        "####..",
+        "######"
+      ],
+      "start": [
+        1,
+        1
+      ],
+      "facing": "E",
+      "objects": [
+        {
+          "type": "sample",
+          "at": [
+            2,
+            1
+          ],
+          "resource": "metal"
+        },
+        {
+          "type": "sample",
+          "at": [
+            3,
+            1
+          ],
+          "resource": "metal"
+        },
+        {
+          "type": "sample",
+          "at": [
+            4,
+            1
+          ],
+          "resource": "metal"
+        },
+        {
+          "type": "device",
+          "at": [
+            4,
+            1
+          ],
+          "model": "processor"
+        },
+        {
+          "type": "device",
+          "at": [
+            4,
+            1
+          ],
+          "model": "belt"
+        },
+        {
+          "type": "sample",
+          "at": [
+            4,
+            2
+          ],
+          "resource": "crystal"
+        },
+        {
+          "type": "beacon",
+          "at": [
+            4,
+            2
+          ]
+        },
+        {
+          "type": "device",
+          "at": [
+            4,
+            2
+          ],
+          "model": "generator"
+        },
+        {
+          "type": "device",
+          "at": [
+            4,
+            2
+          ],
+          "model": "gate",
+          "target": [
+            5,
+            2
+          ]
+        }
+      ],
+      "goal": {
+        "exit": [
+          4,
+          2
+        ],
+        "inventory": {
+          "shipped": 3,
+          "pass": 1
+        },
+        "counters": {
+          "signal": 1,
+          "open": 1
+        },
+        "forbidden": []
+      }
+    },
+    {
+      "grid": [
+        "####",
+        "##.#",
+        "##.#",
+        "##.#",
+        "##.#",
+        "#..#",
+        "#.##"
+      ],
+      "start": [
+        2,
+        2
+      ],
+      "facing": "S",
+      "objects": [
+        {
+          "type": "sample",
+          "at": [
+            2,
+            3
+          ],
+          "resource": "metal"
+        },
+        {
+          "type": "sample",
+          "at": [
+            2,
+            4
+          ],
+          "resource": "metal"
+        },
+        {
+          "type": "device",
+          "at": [
+            2,
+            5
+          ],
+          "model": "processor"
+        },
+        {
+          "type": "device",
+          "at": [
+            2,
+            5
+          ],
+          "model": "belt"
+        },
+        {
+          "type": "sample",
+          "at": [
+            1,
+            5
+          ],
+          "resource": "crystal"
+        },
+        {
+          "type": "beacon",
+          "at": [
+            1,
+            5
+          ]
+        },
+        {
+          "type": "device",
+          "at": [
+            1,
+            5
+          ],
+          "model": "generator"
+        },
+        {
+          "type": "device",
+          "at": [
+            1,
+            5
+          ],
+          "model": "gate",
+          "target": [
+            1,
+            6
+          ]
+        }
+      ],
+      "goal": {
+        "exit": [
+          1,
+          5
+        ],
+        "inventory": {
+          "shipped": 2,
+          "pass": 1
+        },
+        "counters": {
+          "signal": 1,
+          "open": 1
+        },
+        "forbidden": []
+      }
+    }
+  ]
+}

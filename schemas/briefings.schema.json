@@ -1,0 +1,885 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "sequence": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "array",
+            "prefixItems": [
+              {
+                "enum": [
+                  "go"
+                ]
+              }
+            ],
+            "minItems": 1,
+            "maxItems": 1
+          },
+          {
+            "type": "array",
+            "prefixItems": [
+              {
+                "enum": [
+                  "left"
+                ]
+              }
+            ],
+            "minItems": 1,
+            "maxItems": 1
+          },
+          {
+            "type": "array",
+            "prefixItems": [
+              {
+                "enum": [
+                  "right"
+                ]
+              }
+            ],
+            "minItems": 1,
+            "maxItems": 1
+          },
+          {
+            "type": "array",
+            "prefixItems": [
+              {
+                "enum": [
+                  "take"
+                ]
+              }
+            ],
+            "minItems": 1,
+            "maxItems": 1
+          },
+          {
+            "type": "array",
+            "prefixItems": [
+              {
+                "enum": [
+                  "repair"
+                ]
+              }
+            ],
+            "minItems": 1,
+            "maxItems": 1
+          },
+          {
+            "type": "array",
+            "prefixItems": [
+              {
+                "enum": [
+                  "signal"
+                ]
+              }
+            ],
+            "minItems": 1,
+            "maxItems": 1
+          },
+          {
+            "type": "array",
+            "prefixItems": [
+              {
+                "enum": [
+                  "hit"
+                ]
+              }
+            ],
+            "minItems": 1,
+            "maxItems": 1
+          },
+          {
+            "type": "array",
+            "prefixItems": [
+              {
+                "enum": [
+                  "wait"
+                ]
+              }
+            ],
+            "minItems": 1,
+            "maxItems": 1
+          },
+          {
+            "type": "array",
+            "prefixItems": [
+              {
+                "enum": [
+                  "repeat"
+                ]
+              },
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 32
+              },
+              {
+                "$ref": "#/$defs/sequence"
+              }
+            ],
+            "minItems": 3,
+            "maxItems": 3
+          },
+          {
+            "type": "array",
+            "prefixItems": [
+              {
+                "enum": [
+                  "branch"
+                ]
+              },
+              {
+                "enum": [
+                  "wall",
+                  "sample",
+                  "enemy",
+                  "crystal"
+                ]
+              },
+              {
+                "$ref": "#/$defs/sequence"
+              },
+              {
+                "$ref": "#/$defs/sequence"
+              }
+            ],
+            "minItems": 4,
+            "maxItems": 4
+          },
+          {
+            "type": "array",
+            "prefixItems": [
+              {
+                "enum": [
+                  "set"
+                ]
+              },
+              {
+                "enum": [
+                  "партия"
+                ]
+              },
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 32
+              }
+            ],
+            "minItems": 3,
+            "maxItems": 3
+          },
+          {
+            "type": "array",
+            "prefixItems": [
+              {
+                "enum": [
+                  "add"
+                ]
+              },
+              {
+                "enum": [
+                  "партия"
+                ]
+              },
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 32
+              }
+            ],
+            "minItems": 3,
+            "maxItems": 3
+          },
+          {
+            "type": "array",
+            "prefixItems": [
+              {
+                "enum": [
+                  "times"
+                ]
+              },
+              {
+                "enum": [
+                  "партия"
+                ]
+              },
+              {
+                "$ref": "#/$defs/sequence"
+              }
+            ],
+            "minItems": 3,
+            "maxItems": 3
+          },
+          {
+            "type": "array",
+            "prefixItems": [
+              {
+                "enum": [
+                  "use"
+                ]
+              },
+              {
+                "enum": [
+                  "generator",
+                  "belt",
+                  "arm",
+                  "sorter",
+                  "store",
+                  "processor",
+                  "gate",
+                  "turret"
+                ]
+              }
+            ],
+            "minItems": 2,
+            "maxItems": 2
+          },
+          {
+            "type": "array",
+            "prefixItems": [
+              {
+                "enum": [
+                  "on"
+                ]
+              },
+              {
+                "enum": [
+                  "signal"
+                ]
+              },
+              {
+                "$ref": "#/$defs/sequence"
+              }
+            ],
+            "minItems": 3,
+            "maxItems": 3
+          }
+        ]
+      },
+      "minItems": 0
+    }
+  },
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z]+$"
+      },
+      "mission": {
+        "enum": [
+          "M01",
+          "M02",
+          "M06",
+          "M09",
+          "M11",
+          "M12",
+          "M17",
+          "M22"
+        ]
+      },
+      "title": {
+        "type": "string",
+        "minLength": 1
+      },
+      "text": {
+        "type": "string",
+        "minLength": 1
+      },
+      "art": {
+        "enum": [
+          "bell",
+          "brush",
+          "coins",
+          "device",
+          "rain",
+          "route",
+          "stairs",
+          "stones"
+        ]
+      },
+      "flow": {
+        "type": "array",
+        "minItems": 2,
+        "items": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "program": {
+        "$ref": "#/$defs/sequence"
+      },
+      "scenarios": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "properties": {
+            "grid": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[.#]+$"
+              },
+              "minItems": 1,
+              "maxItems": 128
+            },
+            "start": {
+              "type": "array",
+              "prefixItems": [
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 127
+                },
+                {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 127
+                }
+              ],
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "facing": {
+              "enum": [
+                "N",
+                "S",
+                "E",
+                "W"
+              ]
+            },
+            "objects": {
+              "type": "array",
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "enum": [
+                          "sample"
+                        ]
+                      },
+                      "at": {
+                        "type": "array",
+                        "prefixItems": [
+                          {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 127
+                          },
+                          {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 127
+                          }
+                        ],
+                        "minItems": 2,
+                        "maxItems": 2
+                      },
+                      "resource": {
+                        "enum": [
+                          "crystal",
+                          "metal",
+                          "part",
+                          "battery",
+                          "shipped",
+                          "loaded",
+                          "sorted",
+                          "stock",
+                          "shield",
+                          "pass"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "at",
+                      "resource"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "enum": [
+                          "guard"
+                        ]
+                      },
+                      "at": {
+                        "type": "array",
+                        "prefixItems": [
+                          {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 127
+                          },
+                          {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 127
+                          }
+                        ],
+                        "minItems": 2,
+                        "maxItems": 2
+                      },
+                      "hp": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 5
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "at",
+                      "hp"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "enum": [
+                          "patrol"
+                        ]
+                      },
+                      "at": {
+                        "type": "array",
+                        "prefixItems": [
+                          {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 127
+                          },
+                          {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 127
+                          }
+                        ],
+                        "minItems": 2,
+                        "maxItems": 2
+                      },
+                      "hp": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 5
+                      },
+                      "path": {
+                        "type": "array",
+                        "items": {
+                          "type": "array",
+                          "prefixItems": [
+                            {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 127
+                            },
+                            {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 127
+                            }
+                          ],
+                          "minItems": 2,
+                          "maxItems": 2
+                        },
+                        "minItems": 2
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "at",
+                      "hp",
+                      "path"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "enum": [
+                          "module"
+                        ]
+                      },
+                      "at": {
+                        "type": "array",
+                        "prefixItems": [
+                          {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 127
+                          },
+                          {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 127
+                          }
+                        ],
+                        "minItems": 2,
+                        "maxItems": 2
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "at"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "enum": [
+                          "beacon"
+                        ]
+                      },
+                      "at": {
+                        "type": "array",
+                        "prefixItems": [
+                          {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 127
+                          },
+                          {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 127
+                          }
+                        ],
+                        "minItems": 2,
+                        "maxItems": 2
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "at"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "enum": [
+                          "device"
+                        ]
+                      },
+                      "at": {
+                        "type": "array",
+                        "prefixItems": [
+                          {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 127
+                          },
+                          {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 127
+                          }
+                        ],
+                        "minItems": 2,
+                        "maxItems": 2
+                      },
+                      "model": {
+                        "enum": [
+                          "generator",
+                          "belt",
+                          "arm",
+                          "sorter",
+                          "store",
+                          "processor"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "at",
+                      "model"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "enum": [
+                          "device"
+                        ]
+                      },
+                      "at": {
+                        "type": "array",
+                        "prefixItems": [
+                          {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 127
+                          },
+                          {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 127
+                          }
+                        ],
+                        "minItems": 2,
+                        "maxItems": 2
+                      },
+                      "model": {
+                        "enum": [
+                          "gate",
+                          "turret"
+                        ]
+                      },
+                      "target": {
+                        "type": "array",
+                        "prefixItems": [
+                          {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 127
+                          },
+                          {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 127
+                          }
+                        ],
+                        "minItems": 2,
+                        "maxItems": 2
+                      }
+                    },
+                    "required": [
+                      "type",
+                      "at",
+                      "model",
+                      "target"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "minItems": 0
+            },
+            "goal": {
+              "type": "object",
+              "properties": {
+                "exit": {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 127
+                    },
+                    {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 127
+                    }
+                  ],
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "inventory": {
+                  "type": "object",
+                  "properties": {
+                    "crystal": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 160
+                    },
+                    "metal": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 160
+                    },
+                    "part": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 160
+                    },
+                    "battery": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 160
+                    },
+                    "shipped": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 160
+                    },
+                    "loaded": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 160
+                    },
+                    "sorted": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 160
+                    },
+                    "stock": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 160
+                    },
+                    "shield": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 160
+                    },
+                    "pass": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 160
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "forbidden": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "crystal",
+                      "metal",
+                      "part",
+                      "battery",
+                      "shipped",
+                      "loaded",
+                      "sorted",
+                      "stock",
+                      "shield",
+                      "pass"
+                    ]
+                  },
+                  "minItems": 0
+                },
+                "counters": {
+                  "type": "object",
+                  "properties": {
+                    "signal": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 160
+                    },
+                    "repair": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 160
+                    },
+                    "kills": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 160
+                    },
+                    "open": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 160
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "exit",
+                "inventory",
+                "forbidden",
+                "counters"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "grid",
+            "start",
+            "facing",
+            "objects",
+            "goal"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "control": {
+        "enum": [
+          "repeat",
+          "step",
+          "transport"
+        ]
+      },
+      "counter": {
+        "type": "integer"
+      },
+      "signalIndex": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "diagram": {
+        "enum": [
+          "branch",
+          "loop"
+        ]
+      },
+      "labels": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "comparison": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "optional": {
+        "type": "boolean"
+      },
+      "parameter": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "min": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "max": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "path",
+          "min",
+          "max"
+        ]
+      }
+    },
+    "additionalProperties": false,
+    "required": [
+      "id",
+      "mission",
+      "title",
+      "text",
+      "art",
+      "flow",
+      "program",
+      "scenarios"
+    ]
+  }
+}

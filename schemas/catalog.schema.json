@@ -1,0 +1,561 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "blocks": {
+      "type": "object",
+      "properties": {
+        "go": {
+          "type": "string",
+          "minLength": 1
+        },
+        "left": {
+          "type": "string",
+          "minLength": 1
+        },
+        "right": {
+          "type": "string",
+          "minLength": 1
+        },
+        "take": {
+          "type": "string",
+          "minLength": 1
+        },
+        "repair": {
+          "type": "string",
+          "minLength": 1
+        },
+        "signal": {
+          "type": "string",
+          "minLength": 1
+        },
+        "hit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "wait": {
+          "type": "string",
+          "minLength": 1
+        },
+        "repeat": {
+          "type": "string",
+          "minLength": 1
+        },
+        "branch": {
+          "type": "string",
+          "minLength": 1
+        },
+        "set": {
+          "type": "string",
+          "minLength": 1
+        },
+        "add": {
+          "type": "string",
+          "minLength": 1
+        },
+        "times": {
+          "type": "string",
+          "minLength": 1
+        },
+        "use": {
+          "type": "string",
+          "minLength": 1
+        },
+        "on": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "go",
+        "left",
+        "right",
+        "take",
+        "repair",
+        "signal",
+        "hit",
+        "wait",
+        "repeat",
+        "branch",
+        "set",
+        "add",
+        "times",
+        "use",
+        "on"
+      ],
+      "additionalProperties": false
+    },
+    "devices": {
+      "type": "object",
+      "properties": {
+        "generator": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "input": {
+              "enum": [
+                "crystal",
+                "metal",
+                "part",
+                "battery",
+                "shipped",
+                "loaded",
+                "sorted",
+                "stock",
+                "shield",
+                "pass"
+              ]
+            },
+            "output": {
+              "enum": [
+                "crystal",
+                "metal",
+                "part",
+                "battery",
+                "shipped",
+                "loaded",
+                "sorted",
+                "stock",
+                "shield",
+                "pass"
+              ]
+            }
+          },
+          "required": [
+            "name",
+            "input",
+            "output"
+          ],
+          "additionalProperties": false
+        },
+        "belt": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "input": {
+              "enum": [
+                "crystal",
+                "metal",
+                "part",
+                "battery",
+                "shipped",
+                "loaded",
+                "sorted",
+                "stock",
+                "shield",
+                "pass"
+              ]
+            },
+            "output": {
+              "enum": [
+                "crystal",
+                "metal",
+                "part",
+                "battery",
+                "shipped",
+                "loaded",
+                "sorted",
+                "stock",
+                "shield",
+                "pass"
+              ]
+            }
+          },
+          "required": [
+            "name",
+            "input",
+            "output"
+          ],
+          "additionalProperties": false
+        },
+        "arm": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "input": {
+              "enum": [
+                "crystal",
+                "metal",
+                "part",
+                "battery",
+                "shipped",
+                "loaded",
+                "sorted",
+                "stock",
+                "shield",
+                "pass"
+              ]
+            },
+            "output": {
+              "enum": [
+                "crystal",
+                "metal",
+                "part",
+                "battery",
+                "shipped",
+                "loaded",
+                "sorted",
+                "stock",
+                "shield",
+                "pass"
+              ]
+            }
+          },
+          "required": [
+            "name",
+            "input",
+            "output"
+          ],
+          "additionalProperties": false
+        },
+        "sorter": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "input": {
+              "enum": [
+                "crystal",
+                "metal",
+                "part",
+                "battery",
+                "shipped",
+                "loaded",
+                "sorted",
+                "stock",
+                "shield",
+                "pass"
+              ]
+            },
+            "output": {
+              "enum": [
+                "crystal",
+                "metal",
+                "part",
+                "battery",
+                "shipped",
+                "loaded",
+                "sorted",
+                "stock",
+                "shield",
+                "pass"
+              ]
+            }
+          },
+          "required": [
+            "name",
+            "input",
+            "output"
+          ],
+          "additionalProperties": false
+        },
+        "store": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "input": {
+              "enum": [
+                "crystal",
+                "metal",
+                "part",
+                "battery",
+                "shipped",
+                "loaded",
+                "sorted",
+                "stock",
+                "shield",
+                "pass"
+              ]
+            },
+            "output": {
+              "enum": [
+                "crystal",
+                "metal",
+                "part",
+                "battery",
+                "shipped",
+                "loaded",
+                "sorted",
+                "stock",
+                "shield",
+                "pass"
+              ]
+            }
+          },
+          "required": [
+            "name",
+            "input",
+            "output"
+          ],
+          "additionalProperties": false
+        },
+        "processor": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "input": {
+              "enum": [
+                "crystal",
+                "metal",
+                "part",
+                "battery",
+                "shipped",
+                "loaded",
+                "sorted",
+                "stock",
+                "shield",
+                "pass"
+              ]
+            },
+            "output": {
+              "enum": [
+                "crystal",
+                "metal",
+                "part",
+                "battery",
+                "shipped",
+                "loaded",
+                "sorted",
+                "stock",
+                "shield",
+                "pass"
+              ]
+            }
+          },
+          "required": [
+            "name",
+            "input",
+            "output"
+          ],
+          "additionalProperties": false
+        },
+        "gate": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "input": {
+              "enum": [
+                "crystal",
+                "metal",
+                "part",
+                "battery",
+                "shipped",
+                "loaded",
+                "sorted",
+                "stock",
+                "shield",
+                "pass"
+              ]
+            },
+            "output": {
+              "enum": [
+                "crystal",
+                "metal",
+                "part",
+                "battery",
+                "shipped",
+                "loaded",
+                "sorted",
+                "stock",
+                "shield",
+                "pass"
+              ]
+            }
+          },
+          "required": [
+            "name",
+            "input",
+            "output"
+          ],
+          "additionalProperties": false
+        },
+        "turret": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "input": {
+              "enum": [
+                "crystal",
+                "metal",
+                "part",
+                "battery",
+                "shipped",
+                "loaded",
+                "sorted",
+                "stock",
+                "shield",
+                "pass"
+              ]
+            },
+            "output": {
+              "enum": [
+                "crystal",
+                "metal",
+                "part",
+                "battery",
+                "shipped",
+                "loaded",
+                "sorted",
+                "stock",
+                "shield",
+                "pass"
+              ]
+            }
+          },
+          "required": [
+            "name",
+            "input",
+            "output"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "generator",
+        "belt",
+        "arm",
+        "sorter",
+        "store",
+        "processor",
+        "gate",
+        "turret"
+      ],
+      "additionalProperties": false
+    },
+    "resources": {
+      "type": "object",
+      "properties": {
+        "crystal": {
+          "type": "string",
+          "minLength": 1
+        },
+        "metal": {
+          "type": "string",
+          "minLength": 1
+        },
+        "part": {
+          "type": "string",
+          "minLength": 1
+        },
+        "battery": {
+          "type": "string",
+          "minLength": 1
+        },
+        "shipped": {
+          "type": "string",
+          "minLength": 1
+        },
+        "loaded": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sorted": {
+          "type": "string",
+          "minLength": 1
+        },
+        "stock": {
+          "type": "string",
+          "minLength": 1
+        },
+        "shield": {
+          "type": "string",
+          "minLength": 1
+        },
+        "pass": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "crystal",
+        "metal",
+        "part",
+        "battery",
+        "shipped",
+        "loaded",
+        "sorted",
+        "stock",
+        "shield",
+        "pass"
+      ],
+      "additionalProperties": false
+    },
+    "enemies": {
+      "type": "object",
+      "properties": {
+        "guard": {
+          "type": "string",
+          "minLength": 1
+        },
+        "patrol": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "guard",
+        "patrol"
+      ],
+      "additionalProperties": false
+    },
+    "sensors": {
+      "type": "object",
+      "properties": {
+        "wall": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sample": {
+          "type": "string",
+          "minLength": 1
+        },
+        "enemy": {
+          "type": "string",
+          "minLength": 1
+        },
+        "crystal": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "wall",
+        "sample",
+        "enemy",
+        "crystal"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "blocks",
+    "devices",
+    "resources",
+    "enemies",
+    "sensors"
+  ],
+  "additionalProperties": false
+}

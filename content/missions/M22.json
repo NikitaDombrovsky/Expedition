@@ -1,0 +1,173 @@
+{
+  "id": "M22",
+  "title": "Автоматические ворота",
+  "chapter": 5,
+  "kind": "mission",
+  "requires": "M21",
+  "brief": "Подай сигнал открытия после зарядки батарей.",
+  "card": {
+    "title": "Обработка события",
+    "text": "Обработчик ждёт сигнал. Собери ресурсы до передачи, чтобы устройству хватило сырья.",
+    "question": "Какие команды выполнятся сразу после сигнала?"
+  },
+  "hints": [
+    "Поставь обработчик отдельно. Передай сигнал только после подготовки запаса.",
+    "Обработчик ждёт сигнал. Собери ресурсы до передачи, чтобы устройству хватило сырья.",
+    "Проверь финальную клетку [3, 1]. Сверь запас: Пропуск × 2."
+  ],
+  "allowed": [
+    "go",
+    "left",
+    "right",
+    "take",
+    "signal",
+    "wait",
+    "repeat",
+    "use",
+    "branch",
+    "set",
+    "add",
+    "times",
+    "on"
+  ],
+  "blockLimit": 12,
+  "scenarios": [
+    {
+      "grid": [
+        "#####",
+        "#....",
+        "#####"
+      ],
+      "start": [
+        1,
+        1
+      ],
+      "facing": "E",
+      "objects": [
+        {
+          "type": "sample",
+          "at": [
+            2,
+            1
+          ],
+          "resource": "crystal"
+        },
+        {
+          "type": "sample",
+          "at": [
+            3,
+            1
+          ],
+          "resource": "crystal"
+        },
+        {
+          "type": "device",
+          "at": [
+            3,
+            1
+          ],
+          "model": "generator"
+        },
+        {
+          "type": "beacon",
+          "at": [
+            3,
+            1
+          ]
+        },
+        {
+          "type": "device",
+          "at": [
+            3,
+            1
+          ],
+          "model": "gate",
+          "target": [
+            4,
+            1
+          ]
+        }
+      ],
+      "goal": {
+        "exit": [
+          3,
+          1
+        ],
+        "inventory": {
+          "pass": 2
+        },
+        "counters": {
+          "signal": 1,
+          "open": 1
+        },
+        "forbidden": []
+      }
+    },
+    {
+      "grid": [
+        "###",
+        "#.#",
+        "#.#",
+        "#.#",
+        "#..",
+        "###"
+      ],
+      "start": [
+        1,
+        2
+      ],
+      "facing": "S",
+      "objects": [
+        {
+          "type": "sample",
+          "at": [
+            1,
+            3
+          ],
+          "resource": "crystal"
+        },
+        {
+          "type": "device",
+          "at": [
+            1,
+            4
+          ],
+          "model": "generator"
+        },
+        {
+          "type": "beacon",
+          "at": [
+            1,
+            4
+          ]
+        },
+        {
+          "type": "device",
+          "at": [
+            1,
+            4
+          ],
+          "model": "gate",
+          "target": [
+            2,
+            4
+          ]
+        }
+      ],
+      "goal": {
+        "exit": [
+          1,
+          4
+        ],
+        "inventory": {
+          "pass": 1
+        },
+        "counters": {
+          "signal": 1,
+          "open": 1
+        },
+        "forbidden": []
+      }
+    }
+  ]
+}

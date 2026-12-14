@@ -1,0 +1,208 @@
+{
+  "id": "M24",
+  "title": "Защита колонии",
+  "chapter": 5,
+  "kind": "mission",
+  "requires": "M23",
+  "brief": "Пройди мимо стражей, заряди турель и защити колонию.",
+  "card": {
+    "title": "Обработка события",
+    "text": "Обработчик ждёт сигнал. Собери ресурсы до передачи, чтобы устройству хватило сырья.",
+    "question": "Какие команды выполнятся сразу после сигнала?"
+  },
+  "hints": [
+    "Поставь обработчик отдельно. Передай сигнал только после подготовки запаса.",
+    "Обработчик ждёт сигнал. Собери ресурсы до передачи, чтобы устройству хватило сырья.",
+    "Проверь финальную клетку [3, 1]. Сверь запас: Заряд защиты × 2."
+  ],
+  "allowed": [
+    "go",
+    "left",
+    "right",
+    "take",
+    "signal",
+    "hit",
+    "wait",
+    "repeat",
+    "use",
+    "branch",
+    "set",
+    "add",
+    "times",
+    "on"
+  ],
+  "blockLimit": 17,
+  "scenarios": [
+    {
+      "grid": [
+        "#####",
+        "###..",
+        "###.#",
+        "#...#",
+        "#####"
+      ],
+      "start": [
+        1,
+        3
+      ],
+      "facing": "E",
+      "objects": [
+        {
+          "type": "guard",
+          "at": [
+            2,
+            3
+          ],
+          "hp": 1
+        },
+        {
+          "type": "sample",
+          "at": [
+            3,
+            2
+          ],
+          "resource": "crystal"
+        },
+        {
+          "type": "sample",
+          "at": [
+            3,
+            1
+          ],
+          "resource": "crystal"
+        },
+        {
+          "type": "beacon",
+          "at": [
+            3,
+            1
+          ]
+        },
+        {
+          "type": "device",
+          "at": [
+            3,
+            1
+          ],
+          "model": "generator"
+        },
+        {
+          "type": "device",
+          "at": [
+            3,
+            1
+          ],
+          "model": "turret",
+          "target": [
+            4,
+            1
+          ]
+        },
+        {
+          "type": "guard",
+          "at": [
+            4,
+            1
+          ],
+          "hp": 1
+        }
+      ],
+      "goal": {
+        "exit": [
+          3,
+          1
+        ],
+        "inventory": {
+          "shield": 2
+        },
+        "counters": {
+          "kills": 2,
+          "signal": 1
+        },
+        "forbidden": []
+      }
+    },
+    {
+      "grid": [
+        "#####",
+        "#.###",
+        "#.###",
+        "#.###",
+        "#....",
+        "#####"
+      ],
+      "start": [
+        1,
+        2
+      ],
+      "facing": "S",
+      "objects": [
+        {
+          "type": "guard",
+          "at": [
+            1,
+            4
+          ],
+          "hp": 1
+        },
+        {
+          "type": "sample",
+          "at": [
+            2,
+            4
+          ],
+          "resource": "crystal"
+        },
+        {
+          "type": "beacon",
+          "at": [
+            3,
+            4
+          ]
+        },
+        {
+          "type": "device",
+          "at": [
+            3,
+            4
+          ],
+          "model": "generator"
+        },
+        {
+          "type": "device",
+          "at": [
+            3,
+            4
+          ],
+          "model": "turret",
+          "target": [
+            4,
+            4
+          ]
+        },
+        {
+          "type": "guard",
+          "at": [
+            4,
+            4
+          ],
+          "hp": 1
+        }
+      ],
+      "goal": {
+        "exit": [
+          3,
+          4
+        ],
+        "inventory": {
+          "shield": 1
+        },
+        "counters": {
+          "kills": 2,
+          "signal": 1
+        },
+        "forbidden": []
+      }
+    }
+  ]
+}

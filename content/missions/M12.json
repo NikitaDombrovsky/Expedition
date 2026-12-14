@@ -1,0 +1,273 @@
+{
+  "id": "M12",
+  "title": "Разные минералы",
+  "chapter": 3,
+  "kind": "mission",
+  "requires": "M11",
+  "brief": "Пройди восемь клеток геологического разреза. Собери все кристаллы и оставь металл на месте.",
+  "card": {
+    "title": "Датчик и условие",
+    "text": "Датчик проверяет мир прямо сейчас. После шага или импульса ответ может измениться.",
+    "question": "Какое действие выберет робот на второй карте?"
+  },
+  "hints": [
+    "Посмотри, чем отличаются образцы на соседних клетках.",
+    "После шага спроси датчик, лежит ли здесь кристалл.",
+    "Проверь тип внутри каждого из семи повторений. Подбирай образец только при положительном ответе."
+  ],
+  "allowed": [
+    "go",
+    "left",
+    "right",
+    "take",
+    "wait",
+    "repeat",
+    "branch"
+  ],
+  "blockLimit": 4,
+  "scenarios": [
+    {
+      "grid": [
+        "........"
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "facing": "E",
+      "objects": [
+        {
+          "type": "sample",
+          "at": [
+            1,
+            0
+          ],
+          "resource": "crystal"
+        },
+        {
+          "type": "sample",
+          "at": [
+            2,
+            0
+          ],
+          "resource": "metal"
+        },
+        {
+          "type": "sample",
+          "at": [
+            3,
+            0
+          ],
+          "resource": "crystal"
+        },
+        {
+          "type": "sample",
+          "at": [
+            4,
+            0
+          ],
+          "resource": "metal"
+        },
+        {
+          "type": "sample",
+          "at": [
+            5,
+            0
+          ],
+          "resource": "crystal"
+        },
+        {
+          "type": "sample",
+          "at": [
+            6,
+            0
+          ],
+          "resource": "metal"
+        },
+        {
+          "type": "sample",
+          "at": [
+            7,
+            0
+          ],
+          "resource": "crystal"
+        }
+      ],
+      "goal": {
+        "exit": [
+          7,
+          0
+        ],
+        "inventory": {
+          "crystal": 4
+        },
+        "counters": {},
+        "forbidden": [
+          "metal"
+        ]
+      }
+    },
+    {
+      "grid": [
+        "........"
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "facing": "E",
+      "objects": [
+        {
+          "type": "sample",
+          "at": [
+            1,
+            0
+          ],
+          "resource": "metal"
+        },
+        {
+          "type": "sample",
+          "at": [
+            2,
+            0
+          ],
+          "resource": "metal"
+        },
+        {
+          "type": "sample",
+          "at": [
+            3,
+            0
+          ],
+          "resource": "crystal"
+        },
+        {
+          "type": "sample",
+          "at": [
+            4,
+            0
+          ],
+          "resource": "crystal"
+        },
+        {
+          "type": "sample",
+          "at": [
+            5,
+            0
+          ],
+          "resource": "crystal"
+        },
+        {
+          "type": "sample",
+          "at": [
+            6,
+            0
+          ],
+          "resource": "metal"
+        },
+        {
+          "type": "sample",
+          "at": [
+            7,
+            0
+          ],
+          "resource": "metal"
+        }
+      ],
+      "goal": {
+        "exit": [
+          7,
+          0
+        ],
+        "inventory": {
+          "crystal": 3
+        },
+        "counters": {},
+        "forbidden": [
+          "metal"
+        ]
+      }
+    },
+    {
+      "grid": [
+        "........"
+      ],
+      "start": [
+        0,
+        0
+      ],
+      "facing": "E",
+      "objects": [
+        {
+          "type": "sample",
+          "at": [
+            1,
+            0
+          ],
+          "resource": "crystal"
+        },
+        {
+          "type": "sample",
+          "at": [
+            2,
+            0
+          ],
+          "resource": "crystal"
+        },
+        {
+          "type": "sample",
+          "at": [
+            3,
+            0
+          ],
+          "resource": "metal"
+        },
+        {
+          "type": "sample",
+          "at": [
+            4,
+            0
+          ],
+          "resource": "metal"
+        },
+        {
+          "type": "sample",
+          "at": [
+            5,
+            0
+          ],
+          "resource": "metal"
+        },
+        {
+          "type": "sample",
+          "at": [
+            6,
+            0
+          ],
+          "resource": "crystal"
+        },
+        {
+          "type": "sample",
+          "at": [
+            7,
+            0
+          ],
+          "resource": "crystal"
+        }
+      ],
+      "goal": {
+        "exit": [
+          7,
+          0
+        ],
+        "inventory": {
+          "crystal": 4
+        },
+        "counters": {},
+        "forbidden": [
+          "metal"
+        ]
+      }
+    }
+  ]
+}

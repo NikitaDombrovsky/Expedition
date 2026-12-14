@@ -1,0 +1,199 @@
+{
+  "id": "M25",
+  "title": "Сигнальная сеть",
+  "chapter": 5,
+  "kind": "mission",
+  "requires": "M24",
+  "brief": "Восстанови узел связи и отправь со склада партию.",
+  "card": {
+    "title": "Обработка события",
+    "text": "Обработчик ждёт сигнал. Собери ресурсы до передачи, чтобы устройству хватило сырья.",
+    "question": "Какие команды выполнятся сразу после сигнала?"
+  },
+  "hints": [
+    "Поставь обработчик отдельно. Передай сигнал только после подготовки запаса.",
+    "Обработчик ждёт сигнал. Собери ресурсы до передачи, чтобы устройству хватило сырья.",
+    "Проверь финальную клетку [3, 4]. Сверь запас: Отправленная деталь × 3."
+  ],
+  "allowed": [
+    "go",
+    "left",
+    "right",
+    "take",
+    "repair",
+    "signal",
+    "wait",
+    "repeat",
+    "use",
+    "branch",
+    "set",
+    "add",
+    "times",
+    "on"
+  ],
+  "blockLimit": 16,
+  "scenarios": [
+    {
+      "grid": [
+        "#####",
+        "#...#",
+        "###.#",
+        "###.#",
+        "###.#",
+        "#####"
+      ],
+      "start": [
+        1,
+        1
+      ],
+      "facing": "E",
+      "objects": [
+        {
+          "type": "module",
+          "at": [
+            3,
+            1
+          ]
+        },
+        {
+          "type": "sample",
+          "at": [
+            3,
+            2
+          ],
+          "resource": "metal"
+        },
+        {
+          "type": "sample",
+          "at": [
+            3,
+            3
+          ],
+          "resource": "metal"
+        },
+        {
+          "type": "sample",
+          "at": [
+            3,
+            4
+          ],
+          "resource": "metal"
+        },
+        {
+          "type": "beacon",
+          "at": [
+            3,
+            4
+          ]
+        },
+        {
+          "type": "device",
+          "at": [
+            3,
+            4
+          ],
+          "model": "processor"
+        },
+        {
+          "type": "device",
+          "at": [
+            3,
+            4
+          ],
+          "model": "belt"
+        }
+      ],
+      "goal": {
+        "exit": [
+          3,
+          4
+        ],
+        "inventory": {
+          "shipped": 3
+        },
+        "counters": {
+          "repair": 1,
+          "signal": 1
+        },
+        "forbidden": []
+      }
+    },
+    {
+      "grid": [
+        "######",
+        "####.#",
+        "####.#",
+        "####.#",
+        "#....#",
+        "######"
+      ],
+      "start": [
+        4,
+        2
+      ],
+      "facing": "S",
+      "objects": [
+        {
+          "type": "module",
+          "at": [
+            4,
+            4
+          ]
+        },
+        {
+          "type": "sample",
+          "at": [
+            3,
+            4
+          ],
+          "resource": "metal"
+        },
+        {
+          "type": "sample",
+          "at": [
+            2,
+            4
+          ],
+          "resource": "metal"
+        },
+        {
+          "type": "beacon",
+          "at": [
+            1,
+            4
+          ]
+        },
+        {
+          "type": "device",
+          "at": [
+            1,
+            4
+          ],
+          "model": "processor"
+        },
+        {
+          "type": "device",
+          "at": [
+            1,
+            4
+          ],
+          "model": "belt"
+        }
+      ],
+      "goal": {
+        "exit": [
+          1,
+          4
+        ],
+        "inventory": {
+          "shipped": 2
+        },
+        "counters": {
+          "repair": 1,
+          "signal": 1
+        },
+        "forbidden": []
+      }
+    }
+  ]
+}

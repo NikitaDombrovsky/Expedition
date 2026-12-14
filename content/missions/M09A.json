@@ -1,0 +1,131 @@
+{
+  "id": "M09A",
+  "title": "Груз для базы",
+  "chapter": 2,
+  "kind": "mission",
+  "requires": "M09",
+  "brief": "Три кристалла лежат вдоль коридора. Собери их и доставь на старт.",
+  "card": {
+    "title": "Цикл с числом повторов",
+    "text": "Найди участок, где несколько действий повторяются в одном порядке. Помести всю группу внутрь цикла.",
+    "question": "Какие клетки пройдёт робот за одну итерацию?"
+  },
+  "hints": [
+    "На пути за грузом повторяй шаг и сбор.",
+    "Развернись у последнего кристалла.",
+    "Обратно достаточно повторить шаги."
+  ],
+  "allowed": [
+    "go",
+    "left",
+    "right",
+    "take",
+    "wait",
+    "repeat",
+    "use"
+  ],
+  "blockLimit": 7,
+  "scenarios": [
+    {
+      "grid": [
+        "######",
+        "#....#",
+        "######"
+      ],
+      "start": [
+        1,
+        1
+      ],
+      "facing": "E",
+      "objects": [
+        {
+          "type": "sample",
+          "at": [
+            2,
+            1
+          ],
+          "resource": "crystal"
+        },
+        {
+          "type": "sample",
+          "at": [
+            3,
+            1
+          ],
+          "resource": "crystal"
+        },
+        {
+          "type": "sample",
+          "at": [
+            4,
+            1
+          ],
+          "resource": "crystal"
+        }
+      ],
+      "goal": {
+        "exit": [
+          1,
+          1
+        ],
+        "inventory": {
+          "crystal": 3
+        },
+        "counters": {},
+        "forbidden": []
+      }
+    },
+    {
+      "grid": [
+        "###",
+        "#.#",
+        "#.#",
+        "#.#",
+        "#.#",
+        "###"
+      ],
+      "start": [
+        1,
+        1
+      ],
+      "facing": "S",
+      "objects": [
+        {
+          "type": "sample",
+          "at": [
+            1,
+            2
+          ],
+          "resource": "crystal"
+        },
+        {
+          "type": "sample",
+          "at": [
+            1,
+            3
+          ],
+          "resource": "crystal"
+        },
+        {
+          "type": "sample",
+          "at": [
+            1,
+            4
+          ],
+          "resource": "crystal"
+        }
+      ],
+      "goal": {
+        "exit": [
+          1,
+          1
+        ],
+        "inventory": {
+          "crystal": 3
+        },
+        "counters": {},
+        "forbidden": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "maxTicks": 1000,
+  "maxEvaluations": 50000,
+  "maxEvents": 500,
+  "maxRepeat": 32,
+  "maxHealth": 5,
+  "stars": 3
+}

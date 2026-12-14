@@ -1,0 +1,225 @@
+{
+  "id": "C09",
+  "title": "Аварийная система",
+  "chapter": 5,
+  "kind": "contract",
+  "requires": "M26",
+  "brief": "Почини резервный узел управления турелью.",
+  "card": {
+    "title": "Обработка события",
+    "text": "Обработчик ждёт сигнал. Собери ресурсы до передачи, чтобы устройству хватило сырья.",
+    "question": "Какие команды выполнятся сразу после сигнала?"
+  },
+  "hints": [
+    "Поставь обработчик отдельно. Передай сигнал только после подготовки запаса.",
+    "Обработчик ждёт сигнал. Собери ресурсы до передачи, чтобы устройству хватило сырья.",
+    "Проверь финальную клетку [3, 1]. Сверь запас: Заряд защиты × 3."
+  ],
+  "allowed": [
+    "go",
+    "left",
+    "right",
+    "take",
+    "repair",
+    "signal",
+    "wait",
+    "repeat",
+    "use",
+    "branch",
+    "set",
+    "add",
+    "times",
+    "on"
+  ],
+  "blockLimit": 16,
+  "scenarios": [
+    {
+      "grid": [
+        "#####",
+        "###..",
+        "###.#",
+        "###.#",
+        "#...#",
+        "#####"
+      ],
+      "start": [
+        1,
+        4
+      ],
+      "facing": "E",
+      "objects": [
+        {
+          "type": "module",
+          "at": [
+            3,
+            4
+          ]
+        },
+        {
+          "type": "sample",
+          "at": [
+            3,
+            3
+          ],
+          "resource": "crystal"
+        },
+        {
+          "type": "sample",
+          "at": [
+            3,
+            2
+          ],
+          "resource": "crystal"
+        },
+        {
+          "type": "sample",
+          "at": [
+            3,
+            1
+          ],
+          "resource": "crystal"
+        },
+        {
+          "type": "beacon",
+          "at": [
+            3,
+            1
+          ]
+        },
+        {
+          "type": "device",
+          "at": [
+            3,
+            1
+          ],
+          "model": "generator"
+        },
+        {
+          "type": "device",
+          "at": [
+            3,
+            1
+          ],
+          "model": "turret",
+          "target": [
+            4,
+            1
+          ]
+        },
+        {
+          "type": "guard",
+          "at": [
+            4,
+            1
+          ],
+          "hp": 1
+        }
+      ],
+      "goal": {
+        "exit": [
+          3,
+          1
+        ],
+        "inventory": {
+          "shield": 3
+        },
+        "counters": {
+          "repair": 1,
+          "signal": 1,
+          "kills": 1
+        },
+        "forbidden": []
+      }
+    },
+    {
+      "grid": [
+        "######",
+        "#.####",
+        "#.####",
+        "#.####",
+        "#.....",
+        "######"
+      ],
+      "start": [
+        1,
+        2
+      ],
+      "facing": "S",
+      "objects": [
+        {
+          "type": "module",
+          "at": [
+            1,
+            4
+          ]
+        },
+        {
+          "type": "sample",
+          "at": [
+            2,
+            4
+          ],
+          "resource": "crystal"
+        },
+        {
+          "type": "sample",
+          "at": [
+            3,
+            4
+          ],
+          "resource": "crystal"
+        },
+        {
+          "type": "beacon",
+          "at": [
+            4,
+            4
+          ]
+        },
+        {
+          "type": "device",
+          "at": [
+            4,
+            4
+          ],
+          "model": "generator"
+        },
+        {
+          "type": "device",
+          "at": [
+            4,
+            4
+          ],
+          "model": "turret",
+          "target": [
+            5,
+            4
+          ]
+        },
+        {
+          "type": "guard",
+          "at": [
+            5,
+            4
+          ],
+          "hp": 1
+        }
+      ],
+      "goal": {
+        "exit": [
+          4,
+          4
+        ],
+        "inventory": {
+          "shield": 2
+        },
+        "counters": {
+          "repair": 1,
+          "signal": 1,
+          "kills": 1
+        },
+        "forbidden": []
+      }
+    }
+  ]
+}

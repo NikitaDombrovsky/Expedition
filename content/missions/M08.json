@@ -1,0 +1,167 @@
+{
+  "id": "M08",
+  "title": "Геологическая разведка",
+  "chapter": 2,
+  "kind": "mission",
+  "requires": "M07",
+  "brief": "Возьми пробы на двух жилах.",
+  "card": {
+    "title": "Цикл с числом повторов",
+    "text": "Найди участок, где несколько действий повторяются в одном порядке. Помести всю группу внутрь цикла.",
+    "question": "Какие клетки пройдёт робот за одну итерацию?"
+  },
+  "hints": [
+    "Подбор действует на клетке под роботом. Сначала дойди до образца.",
+    "Найди участок, где несколько действий повторяются в одном порядке. Помести всю группу внутрь цикла.",
+    "Проверь финальную клетку [3, 4]. Сверь запас: Кристалл × 2, Металл × 3."
+  ],
+  "allowed": [
+    "go",
+    "left",
+    "right",
+    "take",
+    "wait",
+    "repeat"
+  ],
+  "blockLimit": 7,
+  "scenarios": [
+    {
+      "grid": [
+        "#####",
+        "#...#",
+        "###.#",
+        "###.#",
+        "###.#",
+        "#####"
+      ],
+      "start": [
+        1,
+        1
+      ],
+      "facing": "E",
+      "objects": [
+        {
+          "type": "sample",
+          "at": [
+            2,
+            1
+          ],
+          "resource": "crystal"
+        },
+        {
+          "type": "sample",
+          "at": [
+            3,
+            1
+          ],
+          "resource": "crystal"
+        },
+        {
+          "type": "sample",
+          "at": [
+            3,
+            2
+          ],
+          "resource": "metal"
+        },
+        {
+          "type": "sample",
+          "at": [
+            3,
+            3
+          ],
+          "resource": "metal"
+        },
+        {
+          "type": "sample",
+          "at": [
+            3,
+            4
+          ],
+          "resource": "metal"
+        }
+      ],
+      "goal": {
+        "exit": [
+          3,
+          4
+        ],
+        "inventory": {
+          "crystal": 2,
+          "metal": 3
+        },
+        "counters": {},
+        "forbidden": []
+      }
+    },
+    {
+      "grid": [
+        "######",
+        "####.#",
+        "####.#",
+        "####.#",
+        "#....#",
+        "######"
+      ],
+      "start": [
+        4,
+        2
+      ],
+      "facing": "S",
+      "objects": [
+        {
+          "type": "sample",
+          "at": [
+            4,
+            3
+          ],
+          "resource": "crystal"
+        },
+        {
+          "type": "sample",
+          "at": [
+            4,
+            4
+          ],
+          "resource": "crystal"
+        },
+        {
+          "type": "sample",
+          "at": [
+            3,
+            4
+          ],
+          "resource": "metal"
+        },
+        {
+          "type": "sample",
+          "at": [
+            2,
+            4
+          ],
+          "resource": "metal"
+        },
+        {
+          "type": "sample",
+          "at": [
+            1,
+            4
+          ],
+          "resource": "metal"
+        }
+      ],
+      "goal": {
+        "exit": [
+          1,
+          4
+        ],
+        "inventory": {
+          "crystal": 2,
+          "metal": 3
+        },
+        "counters": {},
+        "forbidden": []
+      }
+    }
+  ]
+}

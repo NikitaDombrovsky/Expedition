@@ -1,0 +1,257 @@
+{
+  "id": "C11",
+  "title": "Идеальная колония",
+  "chapter": 6,
+  "kind": "contract",
+  "requires": "M30",
+  "brief": "Накопи энергию и пополни склад колонии.",
+  "card": {
+    "title": "Совместная работа алгоритмов",
+    "text": "Раздели программу на маршрут, подготовку партии и реакцию базы на сигнал. Проверь каждую часть по шагам.",
+    "question": "Что окажется в запасе перед передачей сигнала?"
+  },
+  "hints": [
+    "Поставь обработчик отдельно. Передай сигнал только после подготовки запаса.",
+    "Раздели программу на маршрут, подготовку партии и реакцию базы на сигнал. Проверь каждую часть по шагам.",
+    "Проверь финальную клетку [4, 4]. Сверь запас: Батарея × 3, Складское место с грузом × 3."
+  ],
+  "allowed": [
+    "go",
+    "left",
+    "right",
+    "take",
+    "signal",
+    "wait",
+    "repeat",
+    "use",
+    "branch",
+    "set",
+    "add",
+    "times",
+    "on"
+  ],
+  "blockLimit": 23,
+  "scenarios": [
+    {
+      "grid": [
+        "######",
+        "#....#",
+        "####.#",
+        "####.#",
+        "####.#",
+        "######"
+      ],
+      "start": [
+        1,
+        1
+      ],
+      "facing": "E",
+      "objects": [
+        {
+          "type": "sample",
+          "at": [
+            2,
+            1
+          ],
+          "resource": "crystal"
+        },
+        {
+          "type": "sample",
+          "at": [
+            3,
+            1
+          ],
+          "resource": "crystal"
+        },
+        {
+          "type": "sample",
+          "at": [
+            4,
+            1
+          ],
+          "resource": "crystal"
+        },
+        {
+          "type": "device",
+          "at": [
+            4,
+            1
+          ],
+          "model": "generator"
+        },
+        {
+          "type": "sample",
+          "at": [
+            4,
+            2
+          ],
+          "resource": "metal"
+        },
+        {
+          "type": "sample",
+          "at": [
+            4,
+            3
+          ],
+          "resource": "metal"
+        },
+        {
+          "type": "sample",
+          "at": [
+            4,
+            4
+          ],
+          "resource": "metal"
+        },
+        {
+          "type": "beacon",
+          "at": [
+            4,
+            4
+          ]
+        },
+        {
+          "type": "device",
+          "at": [
+            4,
+            4
+          ],
+          "model": "arm"
+        },
+        {
+          "type": "device",
+          "at": [
+            4,
+            4
+          ],
+          "model": "sorter"
+        },
+        {
+          "type": "device",
+          "at": [
+            4,
+            4
+          ],
+          "model": "store"
+        }
+      ],
+      "goal": {
+        "exit": [
+          4,
+          4
+        ],
+        "inventory": {
+          "battery": 3,
+          "stock": 3
+        },
+        "counters": {
+          "signal": 1
+        },
+        "forbidden": []
+      }
+    },
+    {
+      "grid": [
+        "######",
+        "####.#",
+        "####.#",
+        "####.#",
+        "####.#",
+        "#....#",
+        "######"
+      ],
+      "start": [
+        4,
+        2
+      ],
+      "facing": "S",
+      "objects": [
+        {
+          "type": "sample",
+          "at": [
+            4,
+            3
+          ],
+          "resource": "crystal"
+        },
+        {
+          "type": "sample",
+          "at": [
+            4,
+            4
+          ],
+          "resource": "crystal"
+        },
+        {
+          "type": "device",
+          "at": [
+            4,
+            5
+          ],
+          "model": "generator"
+        },
+        {
+          "type": "sample",
+          "at": [
+            3,
+            5
+          ],
+          "resource": "metal"
+        },
+        {
+          "type": "sample",
+          "at": [
+            2,
+            5
+          ],
+          "resource": "metal"
+        },
+        {
+          "type": "beacon",
+          "at": [
+            1,
+            5
+          ]
+        },
+        {
+          "type": "device",
+          "at": [
+            1,
+            5
+          ],
+          "model": "arm"
+        },
+        {
+          "type": "device",
+          "at": [
+            1,
+            5
+          ],
+          "model": "sorter"
+        },
+        {
+          "type": "device",
+          "at": [
+            1,
+            5
+          ],
+          "model": "store"
+        }
+      ],
+      "goal": {
+        "exit": [
+          1,
+          5
+        ],
+        "inventory": {
+          "battery": 2,
+          "stock": 2
+        },
+        "counters": {
+          "signal": 1
+        },
+        "forbidden": []
+      }
+    }
+  ]
+}

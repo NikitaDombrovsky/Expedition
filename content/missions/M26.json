@@ -1,0 +1,219 @@
+{
+  "id": "M26",
+  "title": "Полная автоматизация",
+  "chapter": 5,
+  "kind": "mission",
+  "requires": "M25",
+  "brief": "Пройди цикл от рудника до складской ячейки.",
+  "card": {
+    "title": "Обработка события",
+    "text": "Обработчик ждёт сигнал. Собери ресурсы до передачи, чтобы устройству хватило сырья.",
+    "question": "Какие команды выполнятся сразу после сигнала?"
+  },
+  "hints": [
+    "Поставь обработчик отдельно. Передай сигнал только после подготовки запаса.",
+    "Обработчик ждёт сигнал. Собери ресурсы до передачи, чтобы устройству хватило сырья.",
+    "Проверь финальную клетку [3, 1]. Сверь запас: Складское место с грузом × 4."
+  ],
+  "allowed": [
+    "go",
+    "left",
+    "right",
+    "take",
+    "signal",
+    "wait",
+    "repeat",
+    "use",
+    "branch",
+    "set",
+    "add",
+    "times",
+    "on"
+  ],
+  "blockLimit": 18,
+  "scenarios": [
+    {
+      "grid": [
+        "#####",
+        "###.#",
+        "###.#",
+        "###.#",
+        "###.#",
+        "#...#",
+        "#####"
+      ],
+      "start": [
+        1,
+        5
+      ],
+      "facing": "E",
+      "objects": [
+        {
+          "type": "sample",
+          "at": [
+            3,
+            4
+          ],
+          "resource": "metal"
+        },
+        {
+          "type": "sample",
+          "at": [
+            3,
+            3
+          ],
+          "resource": "metal"
+        },
+        {
+          "type": "sample",
+          "at": [
+            3,
+            2
+          ],
+          "resource": "metal"
+        },
+        {
+          "type": "sample",
+          "at": [
+            3,
+            1
+          ],
+          "resource": "metal"
+        },
+        {
+          "type": "beacon",
+          "at": [
+            3,
+            1
+          ]
+        },
+        {
+          "type": "device",
+          "at": [
+            3,
+            1
+          ],
+          "model": "arm"
+        },
+        {
+          "type": "device",
+          "at": [
+            3,
+            1
+          ],
+          "model": "sorter"
+        },
+        {
+          "type": "device",
+          "at": [
+            3,
+            1
+          ],
+          "model": "store"
+        }
+      ],
+      "goal": {
+        "exit": [
+          3,
+          1
+        ],
+        "inventory": {
+          "stock": 4
+        },
+        "counters": {
+          "signal": 1
+        },
+        "forbidden": []
+      }
+    },
+    {
+      "grid": [
+        "###",
+        "#.#",
+        "#.#",
+        "#.#",
+        "#.#",
+        "#.#",
+        "#.#",
+        "#.#",
+        "#.#",
+        "###"
+      ],
+      "start": [
+        1,
+        2
+      ],
+      "facing": "S",
+      "objects": [
+        {
+          "type": "sample",
+          "at": [
+            1,
+            5
+          ],
+          "resource": "metal"
+        },
+        {
+          "type": "sample",
+          "at": [
+            1,
+            6
+          ],
+          "resource": "metal"
+        },
+        {
+          "type": "sample",
+          "at": [
+            1,
+            7
+          ],
+          "resource": "metal"
+        },
+        {
+          "type": "beacon",
+          "at": [
+            1,
+            8
+          ]
+        },
+        {
+          "type": "device",
+          "at": [
+            1,
+            8
+          ],
+          "model": "arm"
+        },
+        {
+          "type": "device",
+          "at": [
+            1,
+            8
+          ],
+          "model": "sorter"
+        },
+        {
+          "type": "device",
+          "at": [
+            1,
+            8
+          ],
+          "model": "store"
+        }
+      ],
+      "goal": {
+        "exit": [
+          1,
+          8
+        ],
+        "inventory": {
+          "stock": 3
+        },
+        "counters": {
+          "signal": 1
+        },
+        "forbidden": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "blocks": {
+    "go": "Шаг вперёд",
+    "left": "Налево",
+    "right": "Направо",
+    "take": "Подобрать",
+    "repair": "Починить модуль",
+    "signal": "Передать сигнал",
+    "hit": "Подать импульс вперёд",
+    "wait": "Ждать один такт",
+    "repeat": "Повторить N раз",
+    "branch": "Если датчик сработал / иначе",
+    "set": "Записать число",
+    "add": "Прибавить число",
+    "times": "Повторить по счётчику",
+    "use": "Запустить устройство",
+    "on": "Когда получен сигнал"
+  },
+  "devices": {
+    "generator": {
+      "name": "Генератор",
+      "input": "crystal",
+      "output": "battery"
+    },
+    "belt": {
+      "name": "Конвейер",
+      "input": "part",
+      "output": "shipped"
+    },
+    "arm": {
+      "name": "Манипулятор",
+      "input": "metal",
+      "output": "loaded"
+    },
+    "sorter": {
+      "name": "Сортировщик",
+      "input": "loaded",
+      "output": "sorted"
+    },
+    "store": {
+      "name": "Склад",
+      "input": "sorted",
+      "output": "stock"
+    },
+    "processor": {
+      "name": "Переработчик",
+      "input": "metal",
+      "output": "part"
+    },
+    "gate": {
+      "name": "Ворота",
+      "input": "battery",
+      "output": "pass"
+    },
+    "turret": {
+      "name": "Защитная турель",
+      "input": "battery",
+      "output": "shield"
+    }
+  },
+  "resources": {
+    "crystal": "Кристалл",
+    "metal": "Металл",
+    "part": "Деталь",
+    "battery": "Батарея",
+    "shipped": "Отправленная деталь",
+    "loaded": "Загруженный металл",
+    "sorted": "Отсортированный металл",
+    "stock": "Складское место с грузом",
+    "shield": "Заряд защиты",
+    "pass": "Пропуск"
+  },
+  "enemies": {
+    "guard": "Страж остаётся на клетке",
+    "patrol": "Патруль циклически обходит маршрут"
+  },
+  "sensors": {
+    "wall": "Впереди стена",
+    "enemy": "Впереди противник",
+    "sample": "Под роботом образец",
+    "crystal": "Под роботом кристалл"
+  }
+}
